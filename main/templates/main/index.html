@@ -1,0 +1,29 @@
+{% extends 'main/layouts/basic.html' %}
+
+{% block title %}
+Главная страница
+{% endblock title %}
+
+{% block content %}
+<h1 class="text-center" id="hello">
+  asd
+</h1>
+<script>
+  try {
+      const hello = document.querySelector("#hello")
+      let baseSentense = "Good"
+      let name = "Ivan"
+      let daytime;
+
+      let currentDate = new Date()
+      let currentHours = currentDate.getHours()
+      if (currentHours < 12) daytime = "Morning"
+      else if (currentHours >= 12 && currentHours < 17) daytime = "Day"
+      else if (currentHours >= 17) daytime = "Evening"
+      hello.textContent = `${baseSentense} ${daytime} ${name}!`
+  } catch(e) {
+      hello.textContent = "Good Day Ivan!"
+  }
+
+</script>
+{% endblock content %}
