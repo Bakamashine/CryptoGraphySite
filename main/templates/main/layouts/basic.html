@@ -1,68 +1,69 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>
-      {% block title %}
-      {% endblock title %}
+        {% block title %}
+        {% endblock title %}
     </title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="{% static 'css/main.css' %}" type="text/css">
     <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
-    <link rel="icon" href="{% static 'img/favicon.ico' %}" />
-  </head>
-  <body>
-    <!-- Menu -->
-    <div class="container-fluid">
-      <div class="row flex-nowrap">
+    <link rel="icon" href="{% static 'img/favicon.ico' %}"/>
+</head>
+<body>
+<!-- Menu -->
+<div class="container-fluid">
+    <div class="row flex-nowrap">
         <div class="col-auto col-md-3 col-xl-2 px-sm-2 px-0 bg-dark">
-          <div class="d-flex flex-column align-items-center align-items-sm-start px-3 pt-2 text-white min-vh-100">
-            <a href="/" class="d-flex align-items-center pb-3 mb-md-0 me-md-auto text-white text-decoration-none">
-              <span class="fs-5 d-none d-sm-inline">Menu</span>
-            </a>
-            <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start" id="menu">
-              <li class="nav-item">
-                <a href="{% url 'sevenlab' %}" class="nav-link align-middle px-0">
-                  <i class="fs-4 bi-house"></i> <span class="ms-1 d-none d-sm-inline">7lab</span>
+            <div class="d-flex flex-column align-items-center align-items-sm-start px-3 pt-2 text-white min-vh-100">
+                <a href="/" class="d-flex align-items-center pb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+                    <span class="fs-5 d-none d-sm-inline">Menu</span>
                 </a>
-              </li>
-          </div>
+                <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start" id="menu">
+                    <li class="nav-item">
+                        <a href="{% url 'sevenlab' %}" class="nav-link align-middle px-0">
+                            <i class="fs-4 bi-house"></i> <span class="ms-1 d-none d-sm-inline">7lab</span>
+                        </a>
+                    </li>
+            </div>
         </div>
 
         <div class="col py-3">
-	  
-	  <!-- info -->
-	  <div class="accordion" id="accordionPanelsStayOpenExample">
-	    <div class="accordion-item">
-	      <h2 class="accordion-header" id="panelsStayOpen-headingOne">
-		<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
-		  Info
-		</button>
-	      </h2>
-	      <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show" aria-labelledby="panelsStayOpen-headingOne">
-		<div class="accordion-body">
-		  {% block info %}
-		  Information is not found
-		  {% endblock info %}
 
-		</div>
-	      </div>
-	    </div>
-	  </div>
+            <!-- info -->
+            <div class="accordion" id="accordionPanelsStayOpenExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="panelsStayOpen-headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true"
+                                aria-controls="panelsStayOpen-collapseOne">
+                            Info
+                        </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show"
+                         aria-labelledby="panelsStayOpen-headingOne">
+                        <div class="accordion-body">
+                            {% block info %}
+                                Information is not found
+                            {% endblock info %}
 
-	  
-	  {% block content %}
-	  {% endblock content %}
-	  
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            {% block content %}
+            {% endblock content %}
+
         </div>
 
-      </div>
     </div>
 </div>
-
 
 
 <script src="{% static 'js/bootstrap.js' %}"></script>

@@ -1,13 +1,11 @@
-from django.shortcuts import render, redirect
 from django.http import HttpRequest
-from main.form import SevenLabFormEncryptor, InputFieldLower
 from django.http import HttpResponse
-
 
 russianList = list("абвгдежзийклмнопрстуфхцчшщьыъэюя")
 MESSAGE_RUS = "Please, use russian language for a key and your sentence"
 
-def encryptDecryptVigenere(mod: bool, message: list[str], key: str):
+
+def encrypt_decrypt_vigenere(mod: bool, message: list[str], key: str):
     """
     If the parameter 'mod' is true, the current func will return the encrypted sentence
     but, else the parameter 'mod' is false, it will return the decrypted sentence
@@ -34,13 +32,15 @@ def encryptDecryptVigenere(mod: bool, message: list[str], key: str):
         count = (count + 1) % len(key)
     return final
 
-def EncryptDecryptVigenereView(req: HttpRequest, mod: bool, form):
+
+def encrypt_decrypt_vigenere_view(req: HttpRequest, mod: bool, form):
     form = form(req.POST)
     if form.is_valid():
         text = form.cleaned_data['text']
         key = form.cleaned_data['key']
         try:
-            chipher = "".join(encryptDecryptVigenere(mod, list(text), key))
-            return HttpResponse(f"Answer: {chipher} ")
+            cipher = "".join(encrypt_decrypt_vigenere(mod, list(text), key))
+            return HttpResponse(f"Answer: {cipher} ")
         except ValueError:
-            return HttpResponse(MESSAGE_RUS)        
+            return HttpResponse(MESSAGE_RUS)
+    return None
